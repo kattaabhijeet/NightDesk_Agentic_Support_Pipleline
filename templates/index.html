@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightDesk | Agentic Support Resolution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header class="glass-header">
+        <div class="logo">
+            <span class="logo-icon">🌙</span>
+            <h1>NightDesk</h1>
+        </div>
+        <div class="status-badge">
+            <span class="pulse"></span> System Online
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="ticket-inbox glass-panel">
+            <h2>Incoming Tickets</h2>
+            <p class="subtitle">Select a ticket to process through the agent pipeline.</p>
+            
+            <div class="ticket-list">
+                {% for ticket in tickets %}
+                <div class="ticket-card" onclick="processTicket('{{ ticket.ticket_id }}', this)">
+                    <div class="ticket-header">
+                        <span class="ticket-id">{{ ticket.ticket_id }}</span>
+                        <span class="customer-id">{{ ticket.customer_id }}</span>
+                    </div>
+                    <h3 class="ticket-subject">{{ ticket.subject }}</h3>
+                    <p class="ticket-desc">{{ ticket.description | truncate(60) }}</p>
+                    {% if ticket.attachments %}
+                    <div class="attachment-tag">📎 {{ ticket.attachments | length }} attachment(s)</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="pipeline-view glass-panel">
+            <div class="pipeline-header">
+                <h2>Resolution Pipeline</h2>
+                <div id="active-ticket-display" class="hidden">Processing: <span id="active-ticket-id"></span></div>
+            </div>
+
+            <div class="agent-stages">
+                <!-- Triage Agent -->
+                <div class="agent-stage" id="stage-triage">
+                    <div class="stage-icon">🎯</div>
+                    <div class="stage-content">
+                        <h3>Triage Agent</h3>
+                        <div class="stage-output" id="output-triage">Waiting for ticket...</div>
+                    </div>
+                    <div class="stage-loader hidden"></div>
+                </div>
+
+                <!-- Extraction Agent -->
+                <div class="agent-stage" id="stage-extraction">
+                    <div class="stage-icon">📄</div>
+                    <div class="stage-content">
+                        <h3>Extraction Agent</h3>
+                        <div class="stage-output" id="output-extraction">Waiting for triage...</div>
+                    </div>
+                    <div class="stage-loader hidden"></div>
+                </div>
+
+                <!-- Retrieval Agent (MCP) -->
+                <div class="agent-stage" id="stage-retrieval">
+                    <div class="stage-icon">🔍</div>
+                    <div class="stage-content">
+                        <h3>Retrieval Agent (MCP)</h3>
+                        <div class="stage-output" id="output-retrieval">Waiting for extraction...</div>
+                    </div>
+                    <div class="stage-loader hidden"></div>
+                </div>
+
+                <!-- Drafting Agent -->
+                <div class="agent-stage" id="stage-drafting">
+                    <div class="stage-icon">✍️</div>
+                    <div class="stage-content">
+                        <h3>Drafting Agent</h3>
+                        <div class="stage-output" id="output-drafting">Waiting for context...</div>
+                    </div>
+                    <div class="stage-loader hidden"></div>
+                </div>
+            </div>
+
+            <div class="final-resolution hidden" id="final-resolution">
+                <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.5rem;">
+                    <h3>Drafted Resolution</h3>
+                    <span id="res-review-badge" style="display:none;"></span>
+                </div>
+                <div class="resolution-text" id="resolution-text"></div>
+                <div class="resolution-meta">
+                    <div class="confidence">Confidence: <span id="res-confidence"></span>%</div>
+                    <div class="citations">Citations: <span id="res-citations"></span></div>
+                </div>
+                <button class="btn-primary">Approve &amp; Send</button>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

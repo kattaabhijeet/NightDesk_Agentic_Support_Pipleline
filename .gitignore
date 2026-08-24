@@ -1,0 +1,23 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Environment secrets
+.env
+
+# Test cache
+.pytest_cache/
+
+# Loose image files at project root
+*.png
+*.jpg
+*.jpeg
+
+# OS junk
+.DS_Store
+Thumbs.db

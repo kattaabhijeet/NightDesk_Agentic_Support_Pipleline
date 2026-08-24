@@ -1,0 +1,53 @@
+[
+    {
+        "ticket_id": "T-1001",
+        "customer_id": "C-501",
+        "subject": "System Outage - Can't access dashboard",
+        "description": "Hi, we are unable to access the main dashboard since 2 AM PST. We are getting a 503 error. Please see the attached log file.",
+        "attachments": ["error_log_1001.txt"],
+        "status": "open"
+    },
+    {
+        "ticket_id": "T-1002",
+        "customer_id": "C-502",
+        "subject": "Billing issue - double charged",
+        "description": "Hello, I was charged twice for my subscription this month. Can you please refund the extra charge? I've attached a screenshot of my bank statement.",
+        "attachments": ["bank_statement.png"],
+        "status": "open"
+    },
+    {
+        "ticket_id": "T-1003",
+        "customer_id": "C-503",
+        "subject": "Need help setting up SSO",
+        "description": "We are trying to configure SAML SSO with Okta, but it fails during the redirection step. We followed the setup guide but need assistance.",
+        "attachments": [],
+        "status": "open"
+    },
+    {
+        "ticket_id": "T-0899",
+        "customer_id": "C-401",
+        "subject": "503 error on main page",
+        "description": "Dashboard returning 503 Service Unavailable since midnight. Multiple users affected. Error log shows upstream connection timeout.",
+        "attachments": [],
+        "status": "resolved",
+        "resolution": "Restarted the proxy service and cleared the connection pool. Issue resolved within 20 minutes."
+    },
+    {
+        "ticket_id": "T-0542",
+        "customer_id": "C-310",
+        "subject": "Charged twice for Pro plan",
+        "description": "I see two charges of $49.99 on my credit card for the Pro plan subscription. Please issue a refund for the duplicate billing.",
+        "attachments": [],
+        "status": "resolved",
+        "resolution": "Verified duplicate charge in Stripe. Refunded the extra $49.99 within 1 business day."
+    },
+    {
+        "ticket_id": "T-0911",
+        "customer_id": "C-455",
+        "subject": "Okta SAML SSO redirect loop",
+        "description": "Our Okta SSO integration keeps redirecting in a loop. The ACS URL and Entity ID appear correctly configured.",
+        "attachments": [],
+        "status": "resolved",
+        "resolution": "Fixed by correcting the NameID format in Okta from 'unspecified' to 'EmailAddress'. Tested and confirmed working."
+    }
+]

@@ -1,0 +1,17 @@
+[
+    {
+        "id": "KB-001",
+        "title": "Resolving 503 Service Unavailable Errors",
+        "content": "A 503 error usually indicates the server is undergoing maintenance or is overloaded. Check the status page. If the issue persists for more than 15 minutes, clear browser cache or restart the proxy service."
+    },
+    {
+        "id": "KB-002",
+        "title": "Refund Policy for Double Charges",
+        "content": "If a customer is double charged, verify the transaction ID in Stripe. Issue a refund for the duplicate transaction and send a confirmation email apologizing for the inconvenience."
+    },
+    {
+        "id": "KB-003",
+        "title": "Configuring Okta SAML SSO",
+        "content": "Ensure the ACS URL and Entity ID match exactly between Okta and our platform. If redirection fails, check the SAML tracer for NameID format mismatches. Only email address format is supported."
+    }
+]
